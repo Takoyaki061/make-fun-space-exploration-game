@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Cartographer — a space exploration game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="960" height="640"></canvas>
+    <div id="title" class="overlay">
+      <p class="kicker">SURVEY SKIFF KESTREL &middot; DEEP CHART 7</p>
+      <h1>STARLIGHT<br>CARTOGRAPHER</h1>
+      <p class="brief">Chart the unmapped reaches. Scan planets, bank the data at
+      Harbor, and stay ahead of the solar storm sweeping in from the west.
+      The further you fly, the richer the find &mdash; and the thinner your fuel.</p>
+      <button id="launch" type="button">LAUNCH SURVEY</button>
+      <p class="controls">Thrust <b>W</b> / <b>&uarr;</b> &nbsp;&middot;&nbsp; Steer
+      <b>A</b>/<b>D</b> &nbsp;&middot;&nbsp; Brake <b>S</b> &nbsp;&middot;&nbsp;
+      Scan <b>Space</b> (hold, close to a world) &nbsp;&middot;&nbsp;
+      Click a planet to mark it on the nav line</p>
+    </div>
+    <div id="banner" class="hidden"></div>
+    <div id="gameover" class="overlay hidden">
+      <p class="kicker" id="overKicker">SURVEY ENDED</p>
+      <h1 id="overTitle">STRANDED</h1>
+      <p class="brief" id="overText"></p>
+      <p class="score">CREDITS BANKED <b id="overScore">0</b></p>
+      <button id="again" type="button">FLY AGAIN</button>
+    </div>
+  </div>
+  <aside id="hud">
+    <h1>STARLIGHT CARTOGRAPHER</h1>
+    <p class="sub">Survey skiff Kestrel &middot; Deep Chart 7</p>
+    <div class="meter"><label for="fuelBar">FUEL</label>
+      <div class="bar"><div id="fuelBar"></div></div><span id="fuelNum">100</span></div>
+    <div class="meter"><label for="hullBar">HULL</label>
+      <div class="bar"><div id="hullBar"></div></div><span id="hullNum">100</span></div>
+    <div class="stat"><span>CREDITS BANKED</span><b id="credits">0</b></div>
+    <div class="stat"><span>DATA HELD</span><b id="data">0</b></div>
+    <div class="stat"><span>MISSION CLOCK</span><b id="clock">00:00</b></div>
+    <div class="stat"><span>STORM DISTANCE</span><b id="storm">—</b></div>
+    <p id="objective">Objective: bank 1000 credits to complete the survey.</p>
+    <h2>SHIP&rsquo;S LOG</h2>
+    <ol id="log"></ol>
+    <p class="help">Fly close to a world and hold <b>Space</b> to scan it.
+    Dock at Harbor to bank data and refuel. Ice comets refuel you in the field.
+    The storm eats hull &mdash; and worlds.</p>
+  </aside>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
